@@ -1,4 +1,4 @@
-package com.nguyentandat_mobile
+package com.vuuvinhphat
 
 import android.app.Application
 import com.facebook.react.PackageList

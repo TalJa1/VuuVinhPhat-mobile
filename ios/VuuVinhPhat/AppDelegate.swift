@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "NguyenTanDat_Mobile",
+      withModuleName: "VuuVinhPhat",
       in: window,
       launchOptions: launchOptions
     )
