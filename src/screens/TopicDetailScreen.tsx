@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -91,7 +90,7 @@ function TopicDetailScreen({ route }: { route: TopicDetailRouteProp }) {
     <WaterScreen>
       <KeyboardAvoidingView
         style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior="padding"
       >
         <AppHeader title={topic.title} subtitle="Chi tiết chủ đề" left={true} />
         <ScrollView

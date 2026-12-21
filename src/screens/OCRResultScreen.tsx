@@ -198,7 +198,7 @@ export default function OCRResultScreen({ navigation, route }: Props) {
     <WaterScreen>
       <KeyboardAvoidingView
         style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior="padding"
       >
         <AppHeader title="Kết quả scan" subtitle="Kiểm tra và lưu kết quả" icon="document-text-outline" />
 

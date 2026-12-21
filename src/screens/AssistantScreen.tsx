@@ -289,7 +289,7 @@ function AssistantScreen() {
     <WaterScreen>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior="padding"
       >
         <AppHeader
           title="Trợ lý AI"
@@ -311,6 +311,8 @@ function AssistantScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
+          // Keeps the latest message in view when the keyboard shrinks the list.
+          onLayout={() => flatListRef.current?.scrollToEnd({ animated: true })}
           ListFooterComponent={isBotTyping ? <TypingIndicator /> : null}
           renderItem={({ item }) => {
             const isUser = item.sender === 'user';
