@@ -43,7 +43,7 @@ const TAB_LABELS: Record<string, string> = {
   Guide: 'Hướng dẫn',
 };
 
-/** The camera/OCR flow is full screen, so the bar steps aside there. */
+/** The camera/OCR flow is full screen, so the bar isn't rendered there. */
 const HIDDEN_ON = new Set(['Scan']);
 
 function TabItem({ name, focused, onPress, onLongPress }: {
@@ -146,7 +146,7 @@ export default function FloatingTabBar({ state, navigation }: BottomTabBarProps)
   const insets = useSafeAreaInsets();
   const keyboardVisible = useKeyboardVisible();
   const focusedName = state.routes[state.index]?.name;
-  const hidden = keyboardVisible || HIDDEN_ON.has(focusedName);
+  const hidden = keyboardVisible;
 
   const offset = useSharedValue(hidden ? 1 : 0);
   useEffect(() => {
@@ -157,6 +157,12 @@ export default function FloatingTabBar({ state, navigation }: BottomTabBarProps)
     opacity: 1 - offset.value,
     transform: [{ translateY: 140 * offset.value }],
   }));
+
+  // Unmount rather than animate away: if the animated style is not applied, the
+  // bar stays on top of the camera buttons and they can't be tapped.
+  if (HIDDEN_ON.has(focusedName)) {
+    return null;
+  }
 
   return (
     <Animated.View
